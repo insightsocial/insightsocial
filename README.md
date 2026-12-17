@@ -1,6 +1,6 @@
 # InsightSocial — social media data API, MCP server and Chrome extension
 
-> Public social media data two ways, on one credit balance. A
+> Public social media data two ways, under one account. A
 > [REST API](https://www.insightsocial.app/social-media-api) and
 > [hosted MCP server](https://www.insightsocial.app/mcp) return profiles, posts, comments,
 > followers and search from 61 platforms (TikTok, LinkedIn, X, YouTube, Reddit, Pinterest,
@@ -14,7 +14,7 @@
 &nbsp;·&nbsp; [API docs](https://www.insightsocial.app/docs)
 &nbsp;·&nbsp; [What's new](https://www.insightsocial.app/whats-new)
 
-<sub>**Last verified: extension 2026-10-17 (v4.6.1 on the Chrome Web Store; v4.7.0 additions marked "from v4.7.0") · API 2026-11-16.** Full capability matrix, plan
+<sub>**Last verified: extension 2026-10-17 (v4.6.1 on the Chrome Web Store; v4.7.0 additions marked "from v4.7.0") · API 2026-11-16 · pricing 2026-12-17.** Full capability matrix, plan
 limits and known-stale claims: **[FACTS.md](FACTS.md)**.</sub>
 
 ---
@@ -69,7 +69,7 @@ What each one actually captures — and what it deliberately doesn't — is in
 ### API platforms
 
 The [API](https://www.insightsocial.app/docs) reads 61 platforms, 937 endpoints in all,
-with one key and one credit balance. Each platform's endpoints and prices:
+with one key, paid in API credits. Each platform's endpoints and prices:
 [insightsocial.app/docs](https://www.insightsocial.app/docs/endpoint-pricing).
 
 | Group | Platforms |
@@ -100,23 +100,25 @@ stores and exports.
 
 ## Pricing
 
-Scraping and browsing your results are unlimited on every plan. In the extension the
-only thing metered is **rows you export** — 1 credit per row, reset monthly. API calls
-draw on the same balance, priced per endpoint.
+Scraping and browsing your results are unlimited on every plan. On Free, the extension
+meters only **rows you export**: 1 credit per row, 500 a month. Pro exports without any
+limit. API calls are priced per endpoint in credits.
 
-| | Free | Pro | Studio |
+| | Free | Pro | 30-Day Pass |
 |---|---|---|---|
-| **Price** | $0 forever | **$9.99/mo**, or **$7.99/mo** billed yearly ($95.88/yr) | **$49/mo** |
-| Credits / month (exports + API) | 500 | 10,000 | 150,000 for exports; API calls use the first 10,000, as on Pro |
+| **Price** | $0 forever | **$9.99/mo**, or **$7.99/mo** billed yearly ($95.88/yr) | **$19** once, no renewal |
+| Extension exports | 500 rows a month | **Unlimited**: no row limit, no per-row fees | Unlimited for 30 days |
+| API credits / month | The same 500, shared with exports | 10,000, separate from exports | Not included |
 | Scraping + dashboard | Unlimited | Unlimited | Unlimited |
 | Platforms | All 6 | All 6 | All 6 |
 | Formats | Sheets · CSV · Excel · JSON | Sheets · CSV · Excel · JSON | Sheets · CSV · Excel · JSON |
 | Scheduled scrapes | Yes | Yes | Yes |
-| Data history | 30 days | 3 years | Same as Pro |
-| Ask AI · DM openers · contact enrichment | — | Yes | Yes |
+| Data history | Unlimited | Unlimited | Unlimited |
+| Ask AI · unlimited contact enrichment · priority support | — | Yes | — |
 
-Need rows once rather than monthly? One-time credit packs run from **250 for $2** to
-**25,000 for $39**, and they never expire. No credit card for the free plan.
+Only need a few more rows on Free? One-time packs of **1,000 for $5** or **2,500 for $8**
+never expire. Larger packs (5,000 for $13, 10,000 for $20, 25,000 for $39) top up API
+credits. No credit card for the free plan.
 
 [Full pricing →](https://www.insightsocial.app/pricing)
 
@@ -129,21 +131,21 @@ The extension runs inside your normal browser session and mimics human scrolling
 Open the [web portal](https://www.insightsocial.app/portal/history), pick a session, and export — Google Sheets, CSV, Excel (.xlsx) or JSON, with per-platform column sets. All four formats work on the free plan. The side panel doesn't produce files; it shows your remaining credits and links through.
 
 **What counts against my limit?**
-Only exported rows. You can scrape as much as you want and read all of it in the dashboard for free — the meter moves when you take rows out.
+On Free, only exported rows. You can scrape as much as you want and read all of it in the dashboard for free — the meter moves when you take rows out. Pro and the 30-Day Pass export without a limit.
 
 **Do scheduled scrapes work when my browser is closed?**
 No. Schedules fire from Chrome itself (Chrome alarms), so Chrome has to be running; a turn missed by more than an hour while the browser was closed is skipped rather than run late. A run that starts in a background window keeps going on every social platform (since v4.5.0).
 
 **Where is my data stored?**
-Rows are buffered in your browser (IndexedDB) and synced to your own account as a run progresses, so they're waiting for you in the web portal. Synced data is readable only by your account, and is kept 30 days on Free, 3 years on Pro.
+Rows are buffered in your browser (IndexedDB) and synced to your own account as a run progresses, so they're waiting for you in the web portal. Synced data is readable only by your account, and is never deleted on any plan.
 
 **What can't it do?**
 Private accounts you don't follow, anything behind a login you don't have, LinkedIn search, TikTok's For You feed, Pinterest profiles, boards and single pins (Pinterest works from search results), and bulk lists of URLs in one run. YouTube channels, searches and the home feed have been supported since v4.6.0. The full list is in [FACTS.md](FACTS.md).
 
 **Is there an API?**
 Yes, since 2026-09-22. `https://api.insightsocial.app/v1` returns public data from 61
-platforms as JSON (937 endpoints, most of them beta), authenticated with an `x-api-key` header and paid from the same
-credit balance. Failed calls and empty results are free. Start with the
+platforms as JSON (937 endpoints, most of them beta), authenticated with an `x-api-key` header and paid in credits (Pro includes
+10,000 API credits a month, separate from its unlimited exports; Free shares its 500). Failed calls and empty results are free. Start with the
 [Quickstart](https://www.insightsocial.app/docs/quickstart), or set up a coding agent
 with `npx -y insightsocial init` ([CLI + MCP server](https://github.com/insightsocial/cli)).
 Claude, ChatGPT and other AI apps can connect to the hosted MCP server at
