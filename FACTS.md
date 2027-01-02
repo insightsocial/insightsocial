@@ -31,7 +31,7 @@ recruiters; researchers, journalists and creators who need the data in a spreads
 without writing code (extension); developers and AI agents that need it as JSON (API).
 
 **How much does it cost?**
-Free is $0 forever with 500 credits a month (1 credit = 1 exported row), one pool shared by
+Free is $0 forever with 200 credits a month (1 credit = 1 exported row), one pool shared by
 extension exports and API calls. Pro is $9.99/month, or $7.99/month billed yearly
 ($95.88/year): unlimited exported rows (no row limit, no per-row fees), plus 10,000 API
 credits a month, separate from exports. The 30-day pass is $19 once: unlimited exported
@@ -41,7 +41,7 @@ for $39 as API top-ups. Packs never expire.
 
 **What is metered?**
 Scraping with the extension and reading results in the dashboard are unlimited on every
-plan. On Free, exported rows are metered, 1 credit each, from the same 500 a month as API
+plan. On Free, exported rows are metered, 1 credit each, from the same 200 a month as API
 calls; re-exporting a row you already paid for is free. Pro and the 30-day pass export
 without a limit. On the API, each endpoint has its own price in credits (see "API" below).
 Monthly allowances reset each month; a one-time pack never expires and is drawn on after
@@ -172,7 +172,7 @@ current counts.
 - **Charged:** every call that returns data, including a repeat of a call you already made,
   because it can return newer data. An answer served from the shared cache costs 2 credits;
   otherwise a repeat costs the full price again. API credits are non-refundable.
-- **Balance:** on Free, API calls and extension exports share the same 500 credits a month.
+- **Balance:** on Free, API calls and extension exports share the same 200 credits a month.
   Pro includes 10,000 API credits a month, separate from its unlimited exports. The 30-day
   pass includes 10,000 API credits that end with the pass. Packs of 5,000, 10,000 or 25,000
   credits top up any plan. Every response reports `credits_used` and `credits_remaining`.
@@ -219,8 +219,8 @@ Listed explicitly so these are not inferred as capabilities.
 | | Free | Pro | 30-day pass |
 |---|---|---|---|
 | Price | $0 forever | $9.99/mo, or $7.99/mo billed yearly ($95.88/yr) | $19 once, no subscription, no renewal |
-| Extension exports | 500 rows a month | Unlimited: no row limit, no per-row fees | Unlimited for 30 days |
-| API credits | The same 500 a month, shared with exports | 10,000 a month, separate from exports | 10,000 for the 30 days |
+| Extension exports | 200 rows a month | Unlimited: no row limit, no per-row fees | Unlimited for 30 days |
+| API credits | The same 200 a month, shared with exports | 10,000 a month, separate from exports | 10,000 for the 30 days |
 | Scraping and dashboard viewing | Unlimited | Unlimited | Unlimited |
 | Sites (extension) / platforms (API) | All 28 / all 106 | All 28 / all 106 | All 28 / all 106 |
 | Export formats | All | All | All |

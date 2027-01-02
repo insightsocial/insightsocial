@@ -115,8 +115,8 @@ endpoint in credits.
 | | Free | Pro | 30-day pass |
 |---|---|---|---|
 | **Price** | $0 forever | **$9.99/mo**, or **$7.99/mo** billed yearly ($95.88/yr) | **$19** once, no renewal |
-| Extension exports | 500 rows a month | **Unlimited**: no row limit, no per-row fees | Unlimited for 30 days |
-| API credits | The same 500 a month, shared with exports | 10,000 a month, separate from exports | 10,000 for the 30 days |
+| Extension exports | 200 rows a month | **Unlimited**: no row limit, no per-row fees | Unlimited for 30 days |
+| API credits | The same 200 a month, shared with exports | 10,000 a month, separate from exports | 10,000 for the 30 days |
 | Scraping + dashboard | Unlimited | Unlimited | Unlimited |
 | Sites | All 28 | All 28 | All 28 |
 | Export formats | All | All | All |
@@ -149,7 +149,7 @@ Google Sheets, CSV, Excel (.xlsx), JSON or Markdown, a share link, or Open in Ch
 Claude. Every format works on the free plan. Re-exporting a row you already paid for is free.
 
 **What counts against my limit?**
-On Free, only exported rows: 500 a month. You can scrape as much as you want and read all of
+On Free, only exported rows: 200 a month. You can scrape as much as you want and read all of
 it in the dashboard for free. Pro and the 30-day pass export without a limit.
 
 **Do scheduled scrapes work when my browser is closed?**
